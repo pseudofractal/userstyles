@@ -84,10 +84,6 @@
     }
 
     /* Images and Icons */
-    img[alt="arxiv logo"] {
-      filter: @crust-filter;
-    }
-
     .MathJax {
       img {
         filter: @text-filter;
@@ -97,12 +93,6 @@
       }
     }
 
-    .icon.filter-white {
-      fill: @base;
-    }
-    .icon.filter-black {
-      fill: @text;
-    }
     .md-icon svg {
       fill: @text;
     }
@@ -138,6 +128,24 @@
       accent-color: @accent;
     }
 
+    /* Bulma draws the select arrow with a blue border. */
+    .select:not(.is-multiple):not(.is-loading) {
+      &::after {
+        border-color: @accent;
+      }
+      &:hover::after {
+        border-color: @text;
+      }
+    }
+    select option {
+      background-color: @base;
+      color: @text;
+    }
+    select option:checked {
+      background-color: @accent;
+      color: @base;
+    }
+
     .checkbox:hover,
     .radio:hover {
       color: @accent;
@@ -146,6 +154,7 @@
     .button {
       background-color: @accent;
       color: @base;
+      border-color: @surface1;
 
       &.is-link {
         background-color: @accent;
@@ -178,74 +187,67 @@
     header,
     .identity,
     .mobile-header {
-      background-color: @accent;
-      color: @base;
+      background-color: @mantle;
+      color: @text;
 
       .md-icon svg {
-        fill: @base;
+        fill: @text;
       }
 
       a {
-        color: @base;
+        color: @text;
 
         &:visited {
-          color: @crust;
+          color: @subtext1;
         }
+
+        &:hover {
+          color: @accent;
+        }
+      }
+
+      /* arXiv hard-codes this link to a near-white color. */
+      .ds-site-header-login {
+        color: @text !important;
+      }
+
+      /* The blog serves its logo as a black PNG, which vanishes on dark flavors. */
+      .ds-site-header-logo img {
+        filter: @text-filter;
       }
     }
 
     /* HTML View Header Variants */
-    .desktop_header,
     .html-header-nav {
       p {
-        color: @base;
+        color: @text;
       }
       a {
-        color: @base !important;
-        text-decoration-color: @base;
+        color: @text !important;
+        text-decoration-color: @text;
+
+        /* arXiv makes these labels transparent, so they need an explicit color. */
+        span {
+          color: @text !important;
+        }
       }
     }
 
-    /* Cornell Banner */
-    #cu-identity,
-    .attribution {
-      background-color: @base;
+    /* Site-wide announcement banner */
+    .ds-announcement {
+      background-color: @mantle;
       color: @text;
 
-      #cu-logo,
-      [aria-label="logo"] {
-        filter: @text-filter;
+      .ds-announcement-text {
+        color: @text;
       }
 
-      #support-ack,
-      .sponsors {
-        color: @text;
-
-        #support-ack-url {
-          &,
-          a {
-            color: @text;
-          }
-
-          a:hover {
-            color: @accent;
-          }
-        }
-
-        .btn-header-donate {
-          background-color: @accent;
-          border-color: @accent;
-          color: @base;
-        }
-
-        a:hover {
-          background-color: fade(@accent, 80%);
-        }
+      a {
+        color: @accent;
       }
     }
 
     /* Footer */
-    .arxiv-footer,
     .ds-site-footer,
     footer {
       background-color: @mantle;
@@ -384,6 +386,7 @@
     #abs-outer {
       .subheader {
         background-color: @base;
+        border-color: @surface0;
         h1 {
           color: @accent;
         }
@@ -397,6 +400,9 @@
     .full-text,
     .browse,
     .extra-ref-cite,
+    .extra-third-party,
+    .extra-general,
+    .dblp,
     .bookmarks {
       border-color: @surface1;
     }
@@ -516,6 +522,189 @@
 
     .md-nav__link:is(:focus, :hover) {
       color: @accent;
+    }
+
+    /* Hard-coded borders on forms, fieldsets, subheaders and the footer */
+    fieldset,
+    .home-search,
+    .subheader,
+    footer {
+      border-color: @surface0;
+    }
+
+    /* Labs tabs */
+    #labstabs .tab,
+    #labstabs .labstabs label {
+      border-color: @surface1 !important;
+    }
+
+    /* Footer */
+    footer .ds-site-footer-funders-label {
+      color: @text;
+    }
+
+    /* Announcement banner close button */
+    .ds-announcement-close {
+      color: @text;
+      background-color: transparent;
+      border-color: @surface1;
+    }
+
+    /* HTML view: the permission notice sets its red inline through a custom property. */
+    .ltx_text[style*="#FF0000" i] {
+      --ltx-fg-color: @red !important;
+    }
+
+    /* HTML view: license box, rules and tables */
+    .ltx_page_main .infobox,
+    .ltx_page_main .infobox * {
+      color: @subtext1 !important;
+    }
+    /* Rules carry an inline `--ltx-bg-color: black`, which only !important can override. */
+    .ltx_rule {
+      --ltx-bg-color: @overlay1 !important;
+      background-color: @overlay1 !important;
+    }
+
+    /* Form inputs, which arXiv styles with its own grays */
+    .input {
+      background-color: @base !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+    .ltx_tabular th,
+    .ltx_tabular td {
+      border-color: @overlay1;
+    }
+    .MathJax_Preview {
+      color: @subtext0;
+    }
+    .ltx_document a {
+      color: @accent;
+      text-decoration-color: @accent;
+    }
+    /* Raster figures keep a light panel, so invert them on dark flavors. */
+    & when not(@flavor = latte) {
+      .ltx_graphics {
+        filter: invert(0.88) hue-rotate(180deg);
+      }
+    }
+
+    /* Help site */
+    .md-nav__link {
+      color: @text;
+    }
+    .md-ellipsis {
+      color: inherit;
+    }
+    label.md-nav__title,
+    .md-search-result__meta {
+      color: @subtext0;
+    }
+    .md-search-result__meta {
+      background-color: @surface0;
+    }
+    .md-search__form {
+      background-color: @surface0;
+    }
+    .md-dialog {
+      background-color: @surface0;
+      color: @text;
+    }
+    a.md-skip {
+      background-color: @mantle;
+      color: @text !important;
+    }
+    ol.color-blocks > li {
+      background-color: @mantle !important;
+      border-color: @blue !important;
+    }
+
+    .ds-site-header-subsite {
+      color: @subtext1;
+      border-color: @surface1;
+    }
+
+    /* Skip link, shown on keyboard focus */
+    .ds-skip-link {
+      background-color: @mantle;
+      color: @text !important;
+    }
+
+    /* Blog (blog.arxiv.org, WordPress) */
+    .wp-block-navigation-item__label,
+    .arxiv-byline-author,
+    .arxiv-byline-sep,
+    sup.arxiv-ordinal,
+    time,
+    .sd-title,
+    .arxiv-rail-heading,
+    .arxiv-related-heading,
+    .arxiv-related-title,
+    .arxiv-related-date,
+    .wp-block-comments-title,
+    .wp-block-comment-author-name,
+    .comment-reply-title,
+    .post-navigation-link__label,
+    .wp-block-post-excerpt__excerpt,
+    .page-numbers.current,
+    .loading {
+      color: @text;
+    }
+    .arxiv-lozenge,
+    .comment-reply-link {
+      background-color: @surface0;
+      color: @accent !important;
+    }
+    [class*="wp-block"] p {
+      color: @text;
+    }
+    .wp-block-button__link,
+    .wp-block-search__button,
+    header button {
+      background-color: @surface0;
+      color: @text;
+    }
+
+    /* Brand guidelines and quotes */
+    blockquote {
+      background-color: @mantle;
+      color: @text;
+    }
+    table {
+      background-color: @mantle;
+      color: @text;
+    }
+
+    /* Category taxonomy guide */
+    .column.guide {
+      background-color: @mantle;
+      color: @text;
+
+      h2,
+      h3,
+      h4,
+      p,
+      span {
+        color: @text;
+      }
+    }
+
+    /* Labs page call-to-action */
+    .button-large {
+      background-color: @surface0;
+      color: @text;
+    }
+
+    /* License page footer */
+    #footer {
+      background-color: @mantle;
+      color: @text;
+    }
+
+    /* Category taxonomy title uses an inline grey */
+    span[style*="grey"] {
+      color: @subtext0 !important;
     }
   }
 }
