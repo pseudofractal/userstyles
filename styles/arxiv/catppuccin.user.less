@@ -1,0 +1,521 @@
+/* ==UserStyle==
+@name arXiv Catppuccin
+@namespace github.com/catppuccin/userstyles/styles/arxiv
+@homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/arxiv
+@version 2000.01.01
+@updateURL https://github.com/catppuccin/userstyles/raw/main/styles/arxiv/catppuccin.user.less
+@supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Aarxiv
+@description Soothing pastel theme for arXiv
+@author Catppuccin
+@license MIT
+
+@preprocessor less
+@var select lightFlavor "Light Flavor" ["latte:Latte*", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha"]
+@var select darkFlavor "Dark Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve*", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "blue:Blue", "sapphire:Sapphire", "sky:Sky", "lavender:Lavender", "subtext0:Gray"]
+==/UserStyle== */
+
+@import "https://userstyles.catppuccin.com/lib/std/v1.less";
+
+@-moz-document domain("arxiv.org") {
+  :root {
+    @media (prefers-color-scheme: light) {
+      #catppuccin(@lightFlavor);
+    }
+    @media (prefers-color-scheme: dark) {
+      #catppuccin(@darkFlavor);
+    }
+  }
+
+  #catppuccin(@flavor) {
+    #lib.palette();
+    #lib.defaults();
+
+    &,
+    body {
+      background-color: @base;
+      color: @text;
+    }
+
+    a {
+      color: @text;
+
+      &:hover,
+      &:visited {
+        color: @accent;
+      }
+    }
+
+    strong {
+      color: @accent;
+    }
+
+    h1,
+    .title {
+      color: @text;
+    }
+
+    code {
+      background-color: @surface0;
+      color: @text;
+    }
+
+    .label {
+      color: @text;
+    }
+
+    .box {
+      background-color: @base;
+      color: @text;
+    }
+
+    .has-text-white {
+      color: @base !important;
+    }
+    .has-text-grey,
+    .has-text-grey-dark {
+      color: @subtext0 !important;
+    }
+    .has-text-black-bis {
+      color: @accent !important;
+    }
+    .is-warning {
+      color: @red;
+    }
+
+    /* Images and Icons */
+    img[alt="arxiv logo"] {
+      filter: @crust-filter;
+    }
+
+    .MathJax {
+      img {
+        filter: @text-filter;
+      }
+      .noError {
+        color: @red;
+      }
+    }
+
+    .icon.filter-white {
+      fill: @base;
+    }
+    .icon.filter-black {
+      fill: @text;
+    }
+    .md-icon svg {
+      fill: @text;
+    }
+
+    /* Inputs and Buttons */
+    input[type="text"],
+    input[type="search"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="button"],
+    input[type="submit"],
+    textarea,
+    select,
+    .input,
+    .control input {
+      background-color: @base;
+      color: @text;
+      border-color: @surface0;
+
+      &:focus {
+        background-color: lighten(@mantle, 5%);
+        color: @text;
+      }
+
+      &::placeholder {
+        color: @subtext0;
+      }
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: @accent;
+    }
+
+    .checkbox:hover,
+    .radio:hover {
+      color: @accent;
+    }
+
+    .button {
+      background-color: @accent;
+      color: @base;
+
+      &.is-link {
+        background-color: @accent;
+        color: @base;
+
+        &:hover,
+        &.is-hovered {
+          background-color: fade(@accent, 80%);
+          color: @base;
+        }
+      }
+    }
+
+    /* Search Block Specifics */
+    .search-block {
+      .select.is-small select {
+        background-color: @base;
+        color: @text;
+        border-color: transparent;
+      }
+      .button {
+        background-color: @base;
+        color: @text;
+      }
+    }
+
+    /* Header & Nav */
+    #header,
+    .md-header,
+    header,
+    .identity,
+    .mobile-header {
+      background-color: @accent;
+      color: @base;
+
+      .md-icon svg {
+        fill: @base;
+      }
+
+      a {
+        color: @base;
+
+        &:visited {
+          color: @crust;
+        }
+      }
+    }
+
+    /* HTML View Header Variants */
+    .desktop_header,
+    .html-header-nav {
+      p {
+        color: @base;
+      }
+      a {
+        color: @base !important;
+        text-decoration-color: @base;
+      }
+    }
+
+    /* Cornell Banner */
+    #cu-identity,
+    .attribution {
+      background-color: @base;
+      color: @text;
+
+      #cu-logo,
+      [aria-label="logo"] {
+        filter: @text-filter;
+      }
+
+      #support-ack,
+      .sponsors {
+        color: @text;
+
+        #support-ack-url {
+          &,
+          a {
+            color: @text;
+          }
+
+          a:hover {
+            color: @accent;
+          }
+        }
+
+        .btn-header-donate {
+          background-color: @accent;
+          border-color: @accent;
+          color: @base;
+        }
+
+        a:hover {
+          background-color: fade(@accent, 80%);
+        }
+      }
+    }
+
+    /* Footer */
+    .arxiv-footer,
+    .ds-site-footer,
+    footer {
+      background-color: @mantle;
+      color: @text;
+
+      .ds-site-footer-ack,
+      .ds-site-footer-sep {
+        color: @text;
+      }
+
+      a {
+        color: @text;
+
+        &:hover,
+        &:active {
+          color: @accent;
+          border-bottom-color: @accent;
+        }
+      }
+
+      .column ul li {
+        &,
+        a {
+          color: @text !important;
+        }
+        .help {
+          color: @text;
+        }
+      }
+    }
+
+    /* Other Components */
+    /* Tags */
+    .tag:not(body) {
+      background-color: @text;
+      color: @base;
+
+      &.is-link {
+        background-color: @accent;
+        color: @base;
+      }
+
+      &.is-light a {
+        color: @base;
+      }
+    }
+
+    /* Search Hits */
+    .search-hit {
+      color: @accent !important;
+      background-color: @base !important;
+    }
+
+    /* Messages / Alerts */
+    .message {
+      &.is-link {
+        background-color: @base;
+
+        .message-header {
+          background-color: @accent;
+          color: @base;
+        }
+        .message-body {
+          color: @text;
+          border-color: @text;
+        }
+      }
+
+      strong {
+        color: @accent;
+      }
+    }
+
+    .message-alert {
+      background-color: @surface1 !important;
+      color: @text;
+      border-color: @surface1 !important;
+
+      a {
+        color: @blue;
+
+        &:visited {
+          color: @green;
+        }
+      }
+    }
+
+    /* Pagination */
+    .pagination-link {
+      background-color: @text;
+      color: @base !important;
+      border-color: @base;
+
+      &.is-current {
+        background-color: @accent;
+      }
+      &.is-current:hover {
+        background-color: fade(@accent, 80%);
+      }
+      &:visited {
+        color: @base;
+      }
+      &:hover {
+        background-color: fade(@text, 80%);
+      }
+    }
+
+    .pagination-ellipsis {
+      color: @text;
+    }
+
+    .pagination-next,
+    .pagination-previous {
+      background-color: @accent;
+      color: @base !important;
+      border-color: @base;
+
+      &:hover {
+        background-color: fade(@accent, 80%);
+      }
+    }
+
+    /* Page Specific */
+
+    /* List Pages (Recent/New) */
+    .morefewer {
+      a {
+        color: @accent;
+      }
+      span[style*="#454545"] {
+        color: @subtext1 !important;
+      }
+    }
+
+    /* Abstract Page */
+    #abs-outer {
+      .subheader {
+        background-color: @base;
+        h1 {
+          color: @accent;
+        }
+      }
+      .extra-services .bib-cite-button {
+        color: @accent;
+      }
+    }
+
+    .extra-services,
+    .full-text,
+    .browse,
+    .extra-ref-cite,
+    .bookmarks {
+      border-color: @surface1;
+    }
+
+    #abs blockquote.abstract {
+      background-color: @base;
+      color: @text;
+    }
+
+    .bib-selected {
+      color: @text;
+    }
+    .bib-sidebar-msgs .msg {
+      color: @subtext0;
+    }
+
+    #labstabs {
+      .toggle {
+        background-color: @base;
+        border-color: @surface0;
+
+        .lab-switch {
+          .slider {
+            background-color: @surface1;
+          }
+          input.enabled + .slider {
+            background-color: @accent;
+            box-shadow: 0 0 1px @accent;
+          }
+        }
+      }
+
+      /* arXiv hard-codes `color: black` on these, which outranks a plain `em` rule. */
+      .lab-name em {
+        color: @text !important;
+      }
+
+      .labstabs {
+        > label {
+          background-color: @surface0;
+          color: @text;
+        }
+        input[type="radio"]:checked + label {
+          background-color: @text;
+          color: @base;
+        }
+      }
+    }
+
+    /* HTML View Page */
+    .ltx_title,
+    .ltx_note_mark {
+      color: @text;
+    }
+    .ltx_TOC {
+      color: @text;
+      background-color: @surface0;
+
+      span {
+        color: @text;
+      }
+      a {
+        text-decoration-color: @accent;
+      }
+    }
+    nav.ltx_TOC.active {
+      background-image: none;
+    }
+    /* Report Button */
+    #openForm,
+    #small-report-button {
+      background-color: @red;
+      color: @base;
+      border-color: @red;
+
+      &:hover {
+        background-color: fade(@red, 80%);
+        color: @base;
+      }
+    }
+
+    /* Privacy Policy Page */
+    .md-nav--secondary .md-nav__title {
+      background-color: @base;
+    }
+
+    /* Login Page */
+    .message-alert[style*="border:1px solid #c9dcff; border-radius:1em; padding: 1em 1.5em; background-color: #f4f7fd"] {
+      background-color: @base;
+    }
+
+    /* Help Page */
+    .md-sidebar--primary {
+      background-color: @surface0;
+
+      .md-nav__title ~ .md-nav__list {
+        background-color: @surface0;
+      }
+    }
+
+    .md-nav--primary .md-nav__item--active {
+      > .md-nav__link {
+        color: @accent;
+      }
+
+      &.md-nav__item--nested label {
+        color: @text;
+      }
+    }
+
+    nav.md-nav.md-nav--primary
+      .md-nav__list
+      .md-nav__item.md-nav__item--active.md-nav__item--nested
+      label {
+      color: @accent;
+    }
+
+    .md-nav__link:is(:focus, :hover) {
+      color: @accent;
+    }
+  }
+}
